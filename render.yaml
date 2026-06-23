@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: darkbay-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 1d
+      - key: DB_PATH
+        value: /var/data/darkbay.sqlite
+    disk:
+      name: darkbay-data
+      mountPath: /var/data
+      sizeGB: 1

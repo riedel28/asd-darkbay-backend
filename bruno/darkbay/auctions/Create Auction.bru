@@ -1,0 +1,30 @@
+meta {
+  name: Create Auction
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auctions
+  body: json
+  auth: none
+}
+
+headers {
+  ~Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "title": "Autonomous surveillance drone",
+    "description": "Compact drone with thermal optics.",
+    "startingPrice": 900,
+    "endDate": "2026-07-05T10:00:00.000Z"
+  }
+}
+
+docs {
+  Protected route. Requires the seller's JWT. The `seller` is taken from the
+  token, never the body. Omitting `endDate` defaults the auction to close three
+  days from now. The new auction id is saved to the `auctionId` variable.
+}
